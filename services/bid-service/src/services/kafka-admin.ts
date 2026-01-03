@@ -10,7 +10,7 @@ export const createTopics = async () => {
 
   try {
     await admin.connect();
-    console.log("📋 Kafka Admin connected");
+    console.log("Kafka Admin connected");
 
     const topics = await admin.listTopics();
 
@@ -34,9 +34,9 @@ export const createTopics = async () => {
           },
         ],
       });
-      console.log("✅ Topic 'bids' created successfully");
+      console.log("Topic 'bids' created successfully");
     } else {
-      console.log("✅ Topic 'bids' already exists");
+      console.log("Topic 'bids' already exists");
     }
 
     // Describe topic to show configuration
@@ -44,7 +44,7 @@ export const createTopics = async () => {
     const bidsMetadata = topicMetadata.topics.find((t) => t.name === "bids");
 
     if (bidsMetadata) {
-      console.log(`📊 Topic 'bids' info:`);
+      console.log(`Topic 'bids' info:`);
       console.log(`   - Partitions: ${bidsMetadata.partitions.length}`);
       bidsMetadata.partitions.forEach((p) => {
         console.log(`   - Partition ${p.partitionId}: Leader=${p.leader}`);
@@ -52,9 +52,9 @@ export const createTopics = async () => {
     }
 
     await admin.disconnect();
-    console.log("📋 Kafka Admin disconnected");
+    console.log("Kafka Admin disconnected");
   } catch (error) {
-    console.error("❌ Failed to create topics:", error);
+    console.error("Failed to create topics:", error);
     throw error;
   }
 };
